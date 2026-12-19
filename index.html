@@ -30,7 +30,12 @@
     <!-- Top Navigation Bar (Strict 3-zone contract) -->
     <header class="site-header" id="site-header">
       <div class="container header-inner">
-        <a href="#top" class="brand-wordmark">Manab Kalyan Saha</a>
+        <div class="brand-group">
+          <button type="button" class="brand-avatar-btn" id="avatar-btn" aria-label="View profile photo" aria-haspopup="dialog" aria-controls="avatar-dialog">
+            <img src="assets/images/my-avatar.png" alt="" class="brand-avatar" width="32" height="32" />
+          </button>
+          <a href="#top" class="brand-wordmark">Manab Kalyan Saha</a>
+        </div>
 
         <nav class="primary-nav" aria-label="Primary navigation">
           <a href="#work" class="nav-link" data-nav="work">Work</a>
@@ -152,9 +157,25 @@
               <p class="eyebrow">01. Selected Work</p>
               <h2 id="work-heading" class="section-title"><span class="subtle-accent-text">Production systems</span></h2>
             </div>
-            <p class="filter-count tabular-nums" id="project-count" aria-live="polite"></p>
+            <div class="section-header-actions">
+              <p class="filter-count tabular-nums" id="project-count" aria-live="polite"></p>
+              <button
+                type="button"
+                class="collapse-btn"
+                id="work-collapse-btn"
+                aria-expanded="true"
+                aria-controls="work-body"
+              >
+                <span class="collapse-btn-label">Minimize</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 15 12 9 18 15"></polyline>
+                </svg>
+              </button>
+            </div>
           </div>
 
+          <div class="collapsible" id="work-body">
+          <div class="collapsible-inner">
           <div class="filter-toolbar reveal" role="toolbar" aria-label="Filter projects by category">
             <div class="segmented-control" id="project-filters">
               <div class="sliding-pill" id="filter-slider" aria-hidden="true"></div>
@@ -166,6 +187,8 @@
           </div>
 
           <div class="projects-grid" id="projects-grid"></div>
+          </div>
+          </div>
         </div>
       </section>
 
@@ -308,6 +331,7 @@
                     <option value="Payments & B2B APIs">Payments &amp; B2B APIs</option>
                     <option value="Stack Migration">Stack Migration</option>
                     <option value="Architecture Review">Architecture Review</option>
+                    <option value="Others">Others</option>
                   </select>
                 </div>
 
@@ -385,5 +409,14 @@
     </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <dialog class="avatar-dialog" id="avatar-dialog" aria-label="Profile photo of Manab Kalyan Saha">
+      <button type="button" class="avatar-dialog-close" id="avatar-dialog-close" aria-label="Close photo">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+      <img src="assets/images/my-avatar.png" alt="Manab Kalyan Saha" class="avatar-dialog-img" width="600" height="600" />
+    </dialog>
   </body>
 </html>

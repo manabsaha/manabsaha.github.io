@@ -1105,6 +1105,39 @@ function bindEvents() {
     }
   });
 
+  const workCollapseBtn = document.getElementById("work-collapse-btn");
+  const workBody = document.getElementById("work-body");
+  const setWorkCollapsed = (collapsed) => {
+    if (!workCollapseBtn || !workBody) return;
+    workBody.classList.toggle("is-collapsed", collapsed);
+    workBody.inert = collapsed;
+    workCollapseBtn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+    const label = workCollapseBtn.querySelector(".collapse-btn-label");
+    if (label) label.textContent = collapsed ? "Expand" : "Minimize";
+    try {
+      localStorage.setItem("workCollapsed", collapsed ? "1" : "0");
+    } catch {}
+    if (!collapsed) requestAnimationFrame(updateFilterSlider);
+  };
+  let workStartsCollapsed = false;
+  try {
+    workStartsCollapsed = localStorage.getItem("workCollapsed") === "1";
+  } catch {}
+  setWorkCollapsed(workStartsCollapsed);
+  workCollapseBtn?.addEventListener("click", () => {
+    setWorkCollapsed(workCollapseBtn.getAttribute("aria-expanded") === "true");
+  });
+  document.querySelectorAll('a[href="#work"]').forEach((link) => {
+    link.addEventListener("click", () => setWorkCollapsed(false));
+  });
+
+  const avatarDialog = document.getElementById("avatar-dialog");
+  document.getElementById("avatar-btn")?.addEventListener("click", () => avatarDialog?.showModal());
+  document.getElementById("avatar-dialog-close")?.addEventListener("click", () => avatarDialog?.close());
+  avatarDialog?.addEventListener("click", (e) => {
+    if (e.target === avatarDialog) avatarDialog.close();
+  });
+
   const menuBtn = document.getElementById("mobile-menu-btn");
   const mobileNav = document.getElementById("mobile-nav");
   menuBtn?.addEventListener("click", () => {
